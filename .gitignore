@@ -1,0 +1,10 @@
+# Claves: nunca a GitHub
+.env
+*.env
+client_secret*.json
+*credentials*.json
+
+.venv/
+__pycache__/
+prueba_local.db*
+.claude/settings.local.json

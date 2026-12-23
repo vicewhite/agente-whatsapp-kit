@@ -1,0 +1,28 @@
+# Render lee este archivo y crea solo el servidor y la base de datos,
+# ya conectados entre si. Planes pagados a proposito: el servidor gratis se
+# duerme y la base gratis se borra.
+services:
+  - type: web
+    name: agente-whatsapp
+    runtime: docker
+    plan: starter
+    region: oregon
+    healthCheckPath: /salud
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agente-whatsapp-db
+          property: connectionString
+      - key: CLAVE_SESION
+        generateValue: true
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: WHAPI_TOKEN
+        sync: false
+      - key: PANEL_CLAVE
+        sync: false
+databases:
+  - name: agente-whatsapp-db
+    plan: basic-256mb
+    region: oregon
+    ipAllowList: []

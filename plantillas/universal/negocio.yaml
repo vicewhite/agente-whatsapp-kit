@@ -1,0 +1,61 @@
+# Todo lo que hace unico a tu agente. Lo completa Claude con la entrevista.
+agente:
+  nombre: "[COMPLETAR]"
+  tono: "[COMPLETAR: por ejemplo cercano y claro, tratando de tú]"
+  idioma: "español de Chile"
+
+negocio:
+  nombre: "[COMPLETAR]"
+  rubro: "[COMPLETAR]"
+  descripcion: "[COMPLETAR: qué hace, para quién y qué lo diferencia]"
+  zonas: ""
+  direccion: ""
+  web: ""
+  correo: ""                    # aparece en la página de privacidad
+  contacto_humano: "[COMPLETAR: quién toma los casos que el agente no resuelve]"
+
+zona_horaria: "America/Santiago"
+
+# Días sin tilde. Se puede partir el día: ["09:00-13:00", "15:00-19:00"]. Cerrado: []
+horario:
+  lunes: ["09:00-18:00"]
+  martes: ["09:00-18:00"]
+  miercoles: ["09:00-18:00"]
+  jueves: ["09:00-18:00"]
+  viernes: ["09:00-18:00"]
+  sabado: []
+  domingo: []
+
+agenda:
+  activa: false                 # true si el agente toma horas
+  nombre: "cita"                # cita, visita, reserva, reunión, evaluación...
+  duracion_minutos: 60
+  anticipacion_horas: 2
+  maximo_dias: 30
+  mostrar_detalle: false        # true: la confirmación repite para qué es la hora
+  mensaje_extra: ""             # se agrega al confirmar: dirección, qué traer...
+
+# Qué quieres saber de cada cliente. Aparece en el panel.
+ficha:
+  - clave: nombre
+    etiqueta: Nombre
+    pregunta: nombre del cliente
+    obligatoria: true
+  - clave: necesidad
+    etiqueta: Qué necesita
+    pregunta: qué producto o servicio busca
+    obligatoria: true
+
+requisitos: ""
+
+reglas: []
+
+derivar_cuando: []
+
+avisos_whatsapp: ""             # tu número personal con código de país, para avisarte. Ej: 56912345678
+ignorar_numeros: []             # números a los que el agente nunca responde
+
+limites:
+  respuestas_por_dia: 60        # por cliente
+  pausa_horas: 12               # silencio del agente cuando contesta una persona
+  segundos_espera: 4            # espera por si el cliente sigue escribiendo

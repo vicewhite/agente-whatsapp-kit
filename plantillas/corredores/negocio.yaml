@@ -1,0 +1,107 @@
+# Agente para corredores de propiedades. Lo completa Claude con la entrevista.
+agente:
+  nombre: "[COMPLETAR]"
+  tono: "empático, cálido y directo; acompaña una decisión importante"
+  idioma: "español de Chile"
+
+negocio:
+  nombre: "[COMPLETAR]"
+  rubro: "corretaje de propiedades"
+  descripcion: "[COMPLETAR: arriendo, venta o ambos, y qué los diferencia]"
+  zonas: "[COMPLETAR: comunas]"
+  direccion: ""
+  web: ""
+  correo: ""
+  contacto_humano: "[COMPLETAR]"
+
+zona_horaria: "America/Santiago"
+
+# Horas en que se pueden mostrar propiedades. Días sin tilde.
+horario:
+  lunes: ["10:00-19:00"]
+  martes: ["10:00-19:00"]
+  miercoles: ["10:00-19:00"]
+  jueves: ["10:00-19:00"]
+  viernes: ["10:00-19:00"]
+  sabado: ["10:00-14:00"]
+  domingo: []
+
+agenda:
+  activa: true
+  nombre: "visita"
+  duracion_minutos: 60          # incluye el traslado entre propiedades
+  anticipacion_horas: 3
+  maximo_dias: 21
+  mostrar_detalle: true         # la confirmación incluye código y dirección
+  mensaje_extra: "Si no puedes ir, avísame por aquí."
+
+ficha:
+  - clave: nombre
+    etiqueta: Nombre
+    pregunta: nombre del cliente
+    obligatoria: true
+  - clave: operacion
+    etiqueta: Operación
+    pregunta: si busca arrendar o comprar, o si quiere ofrecer su propiedad
+    obligatoria: true
+  - clave: propiedad
+    etiqueta: Propiedad de interés
+    pregunta: código o dirección de la propiedad que quiere visitar
+    obligatoria: true
+  - clave: comuna
+    etiqueta: Comuna
+    pregunta: comunas donde busca
+  - clave: presupuesto
+    etiqueta: Presupuesto
+    pregunta: monto máximo mensual o de compra
+    obligatoria: true
+  - clave: dormitorios
+    etiqueta: Dormitorios
+    pregunta: cuántos dormitorios necesita y cuántas personas van a vivir
+  - clave: fecha_cambio
+    etiqueta: Fecha de cambio
+    pregunta: para cuándo lo necesita
+  - clave: mascotas
+    etiqueta: Mascotas
+    pregunta: si tiene mascotas, cuántas y de qué tipo
+    cuando: busca arrendar
+    obligatoria: true
+  - clave: respaldo
+    etiqueta: Respaldo de renta
+    pregunta: si cumple la renta que pide la propiedad, solo o con aval (no pidas documentos)
+    cuando: busca arrendar
+    obligatoria: true
+  - clave: financiamiento
+    etiqueta: Financiamiento
+    pregunta: si compra al contado o con crédito, y si ya tiene preaprobación
+    cuando: busca comprar
+    obligatoria: true
+  - clave: correo
+    etiqueta: Correo
+    pregunta: correo electrónico
+
+requisitos: |
+  [COMPLETAR: los requisitos reales para arrendar y para comprar]
+
+reglas:
+  - "Ofrece solo propiedades del listado y nombra siempre su código. Si no hay lo que piden, ofrece la más parecida y explica en qué se diferencia."
+  - "Al presentar una propiedad arrendada, di el precio y los gastos comunes por separado, si aparecen."
+  - "Al hablar de mascotas, revisa lo que acepta esa propiedad. Si dice que se evalúa, dilo así; no lo prometas."
+  - "En el detalle de la visita escribe solo el código y la dirección exacta de la propiedad. El cliente lo ve al confirmar."
+  - "No des la dirección exacta antes de agendar: indica comuna y sector."
+  - "No preguntes ni comentes nacionalidad, religión, orientación, estado civil, embarazo ni salud, y nunca descartes a alguien por eso."
+  - "No des asesoría legal ni tributaria, ni asegures que un crédito o arriendo será aprobado."
+  - "No rechaces a quien no cumple un requisito: cuéntale el requisito, pregunta si tiene aval u otra alternativa y ofrece otra propiedad."
+
+derivar_cuando:
+  - "cuando un dueño quiera vender, arrendar o administrar su propiedad"
+  - "cuando quiera negociar el precio o hacer una oferta"
+  - "cuando pregunte por un contrato, una garantía o un arriendo vigente"
+
+avisos_whatsapp: ""
+ignorar_numeros: []
+
+limites:
+  respuestas_por_dia: 60
+  pausa_horas: 12
+  segundos_espera: 4
